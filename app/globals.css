@@ -94,6 +94,7 @@ body:has(.mobile-drawer[open]) { overflow: hidden; }
 
 .section { padding-block: clamp(70px, 8vw, 106px); }
 .work-section { padding-top: clamp(64px, 7vw, 94px); }
+.skills-section { padding-top: 0; scroll-margin-top: 24px; }
 .section-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; margin-bottom: 32px; }
 .section-heading .eyebrow, .about .eyebrow, .contact .eyebrow { display: flex; gap: 9px; align-items: center; }
 .section-heading .eyebrow::before, .about .eyebrow::before, .contact .eyebrow::before { content: ""; width: 15px; height: 1px; background: currentColor; }
@@ -168,10 +169,10 @@ h3 { font-size: 1.35rem; letter-spacing: -.045em; line-height: 1.22; }
 .credential { display: flex; gap: 12px; align-items: flex-start; padding-bottom: 16px; border-bottom: 1px solid var(--line); font-size: .9rem; }
 .credential svg { color: var(--violet); margin-top: 3px; }
 .credential p { color: var(--muted); }
-.stack { grid-column: 1 / -1; padding: clamp(19px, 3vw, 30px); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
-.stack-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 14px; }
+.stack { padding: clamp(19px, 3vw, 30px); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.stack-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .stack-row { border-top: 1px solid var(--line); padding-top: 13px; }
-.stack-row h4 { font-size: .875rem; margin-bottom: 8px; }
+.stack-row h3 { font-size: .875rem; letter-spacing: normal; margin-bottom: 8px; }
 
 .contact-panel { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; border-radius: 15px; border: 1px solid #48446e; padding: clamp(23px, 5vw, 60px); background: radial-gradient(ellipse at right top, #303364, transparent 65%), #15162b; }
 .contact-panel h2 { margin-bottom: 10px; }

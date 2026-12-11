@@ -9,6 +9,7 @@ const linkedin = "https://www.linkedin.com/in/pavan-damarouthu-14208326a/";
 const resume = "https://drive.google.com/file/d/1PDBKwN6RgHEOjuPivoForibRMkGOm1U5/view?usp=drivesdk";
 const navigation = [
   { href: "#work", label: "Work" },
+  { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
   { href: "#about", label: "About" },
 ];
@@ -196,6 +197,13 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="section skills-section container" id="skills" aria-labelledby="skills-title">
+          <div className="section-heading"><h2 id="skills-title">Technical skills</h2></div>
+          <div className="stack stack-grid">
+            {stack.map(({ area, tools }) => <div className="stack-row" key={area}><h3>{area}</h3><Tags tools={tools} /></div>)}
+          </div>
+        </section>
+
         <section className="section projects-section" id="projects" aria-labelledby="projects-title">
           <div className="container">
             <div className="section-heading">
@@ -230,12 +238,6 @@ export default function Home() {
           <div className="about-credentials">
             <div className="credential"><GraduationCap size={22} aria-hidden="true" /><div><strong>B.Tech in Computer Science</strong><p>Vignan’s Institute of Information Technology · 2021–2025</p></div></div>
             <div className="credential"><Trophy size={20} aria-hidden="true" /><div><strong>Competitive programming</strong><p>3★ on CodeChef · 300+ LeetCode problems solved</p></div></div>
-          </div>
-          <div className="stack">
-            <h3>Technical toolkit</h3>
-            <div className="stack-grid">
-              {stack.map(({ area, tools }) => <div className="stack-row" key={area}><h4>{area}</h4><Tags tools={tools} /></div>)}
-            </div>
           </div>
         </section>
 
