@@ -1,9 +1,16 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, BriefcaseBusiness, ChevronDown, CodeXml, Github, GraduationCap, IdCard, Lightbulb, Linkedin, LockKeyhole, Mail, MapPin, Mic, PanelsTopLeft, Route, ShieldCheck, Sparkles, TrendingUp, Trophy } from "lucide-react";
 import { HeroArtwork } from "@/components/hero-artwork";
+import { MobileMenu } from "@/components/mobile-menu";
 
 const email = "pavandamarouthu.dev@gmail.com";
 const github = "https://github.com/paavn17";
 const linkedin = "https://www.linkedin.com/in/pavan-damarouthu-14208326a/";
+const navigation = [
+  { href: "#work", label: "Work" },
+  { href: "#projects", label: "Projects" },
+  { href: "#about", label: "About" },
+];
+const contact = { href: "#contact", label: "Contact" };
 
 const professionalWork = [
   {
@@ -102,14 +109,13 @@ export default function Home() {
         <div className="container header-inner">
           <a className="brand" href="#top">
             <span className="brand-icon"><CodeXml size={20} aria-hidden="true" /></span>
-            <span>Pavan<span className="brand-last"> Damarouthu</span></span>
+            <span>Pavan Damarouthu</span>
           </a>
           <nav aria-label="Main navigation" className="site-nav">
-            <a href="#work">Work</a>
-            <a href="#projects">Projects</a>
-            <a href="#about">About</a>
+            {navigation.map(({ href, label }) => <a href={href} key={href}>{label}</a>)}
           </nav>
-          <a className="button button-small button-outline" href="#contact">Contact <ArrowUpRight size={15} aria-hidden="true" /></a>
+          <a className="button button-small button-outline desktop-contact" href={contact.href}>{contact.label} <ArrowUpRight size={15} aria-hidden="true" /></a>
+          <MobileMenu links={[...navigation, contact]} />
         </div>
       </header>
 
