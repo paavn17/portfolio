@@ -1,11 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  
-
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
+  devIndicators: false,
+  output: process.env.GITHUB_PAGES === "true" ? "export" : undefined,
 };
 
 export default nextConfig;
