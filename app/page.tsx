@@ -1,10 +1,12 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, BriefcaseBusiness, ChevronDown, CodeXml, Github, GraduationCap, IdCard, Lightbulb, Linkedin, LockKeyhole, Mail, MapPin, Mic, PanelsTopLeft, Route, ShieldCheck, Sparkles, TrendingUp, Trophy } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, BriefcaseBusiness, ChevronDown, CodeXml, FileDown, Github, GraduationCap, IdCard, Lightbulb, Linkedin, LockKeyhole, Mail, MapPin, Mic, PanelsTopLeft, Route, ShieldCheck, Sparkles, TrendingUp, Trophy } from "lucide-react";
+import type { ComponentPropsWithoutRef } from "react";
 import { HeroArtwork } from "@/components/hero-artwork";
 import { MobileMenu } from "@/components/mobile-menu";
 
 const email = "pavandamarouthu.dev@gmail.com";
 const github = "https://github.com/paavn17";
 const linkedin = "https://www.linkedin.com/in/pavan-damarouthu-14208326a/";
+const resume = "https://drive.google.com/file/d/1PDBKwN6RgHEOjuPivoForibRMkGOm1U5/view?usp=drivesdk";
 const navigation = [
   { href: "#work", label: "Work" },
   { href: "#projects", label: "Projects" },
@@ -101,6 +103,10 @@ function Tags({ tools }: { tools: string[] }) {
   return <ul className="tags" aria-label="Technologies">{tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>;
 }
 
+function ExternalLink(props: ComponentPropsWithoutRef<"a">) {
+  return <a {...props} target="_blank" rel="noopener noreferrer" />;
+}
+
 export default function Home() {
   return (
     <>
@@ -127,7 +133,8 @@ export default function Home() {
             <p className="hero-intro">I’m Pavan Damarouthu. I build software that helps teams coordinate work in the field and keeps payments reliable behind the scenes.</p>
             <div className="hero-actions">
               <a href="#work" className="button button-primary">Explore my work <ArrowDown size={17} aria-hidden="true" /></a>
-              <a href={github} className="button button-outline"><Github size={18} aria-hidden="true" /> GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
+              <ExternalLink href={resume} className="button button-outline"><FileDown size={18} aria-hidden="true" /> View / download résumé</ExternalLink>
+              <ExternalLink href={github} className="button button-outline"><Github size={18} aria-hidden="true" /> GitHub <ArrowUpRight size={15} aria-hidden="true" /></ExternalLink>
             </div>
             <div className="hero-meta">
               <span><MapPin size={15} aria-hidden="true" /> Hyderabad, India</span>
@@ -181,7 +188,7 @@ export default function Home() {
                   <h4>Ipsita Das Portfolio</h4>
                   <p>Built a responsive creator site with a blog, product payments, and appointment booking.</p>
                   <div className="freelance-links">
-                    <a className="text-link" href="https://ipsita-das.vercel.app/" aria-label="Live site for Ipsita Das Portfolio">Live site <ArrowUpRight size={16} aria-hidden="true" /></a>
+                    <ExternalLink className="text-link" href="https://ipsita-das.vercel.app/" aria-label="Live site for Ipsita Das Portfolio">Live site <ArrowUpRight size={16} aria-hidden="true" /></ExternalLink>
                   </div>
                 </div>
               </article>
@@ -193,7 +200,7 @@ export default function Home() {
           <div className="container">
             <div className="section-heading">
               <div><p className="eyebrow">Personal projects</p><h2 id="projects-title">Built on my own time</h2></div>
-              <a className="text-link" href={github}>More on GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
+              <ExternalLink className="text-link" href={github}>More on GitHub <ArrowUpRight size={16} aria-hidden="true" /></ExternalLink>
             </div>
             <div className="projects-grid">
               {projects.map(({ name, description, tools, illustration, url, linkLabel, code }) => (
@@ -204,8 +211,8 @@ export default function Home() {
                     <p>{description}</p>
                     <Tags tools={tools} />
                     <div className="project-links">
-                      <a className="text-link" href={url} aria-label={`${linkLabel} for ${name}`}>{linkLabel} <ArrowUpRight size={15} aria-hidden="true" /></a>
-                      {code && <a className="text-link" href={code} aria-label={`Source code for ${name}`}><Github size={15} aria-hidden="true" /> Source</a>}
+                      <ExternalLink className="text-link" href={url} aria-label={`${linkLabel} for ${name}`}>{linkLabel} <ArrowUpRight size={15} aria-hidden="true" /></ExternalLink>
+                      {code && <ExternalLink className="text-link" href={code} aria-label={`Source code for ${name}`}><Github size={15} aria-hidden="true" /> Source</ExternalLink>}
                     </div>
                   </div>
                 </article>
@@ -237,7 +244,7 @@ export default function Home() {
             <div><p className="eyebrow">Contact</p><h2 id="contact-title">Let’s talk.</h2><p>Reach me at <a href={`mailto:${email}`}>{email}</a>.</p></div>
             <div className="contact-actions">
               <a className="button button-primary" href={`mailto:${email}`}><Mail size={18} aria-hidden="true" /> Email me <ArrowUpRight size={16} aria-hidden="true" /></a>
-              <a className="button button-outline" href={linkedin}><Linkedin size={17} aria-hidden="true" /> LinkedIn <ArrowUpRight size={16} aria-hidden="true" /></a>
+              <ExternalLink className="button button-outline" href={linkedin}><Linkedin size={17} aria-hidden="true" /> LinkedIn <ArrowUpRight size={16} aria-hidden="true" /></ExternalLink>
             </div>
           </div>
         </section>
